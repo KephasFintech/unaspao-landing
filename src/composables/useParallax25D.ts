@@ -1,11 +1,11 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 /**
- * Smooth 60fps 2.5D editorial depth & spotlight parallax for full-bleed portraits.
- * Uses universal `mousemove` + `deviceorientation` + subtle ambient drift when idle.
+ * Ultra-subtle luxury editorial camera drift & soft ambient spotlight.
+ * Zero 3D face distortion, zero jitter, buttery smooth 60fps easing.
  */
 export function useParallax25D() {
-    const targetX = ref(0); // normalized -1..1
+    const targetX = ref(0);
     const targetY = ref(0);
     const currentX = ref(0);
     const currentY = ref(0);
@@ -26,27 +26,20 @@ export function useParallax25D() {
         targetY.value = 0;
     }
 
-    function onDeviceOrientation(e: DeviceOrientationEvent): void {
-        if (hasPointer.value) return;
-        if (e.gamma === null || e.beta === null) return;
-        targetX.value = Math.max(-1, Math.min(1, e.gamma / 28));
-        targetY.value = Math.max(-1, Math.min(1, (e.beta - 45) / 28));
-    }
-
     function tick(now: number): void {
         if (!startTime) startTime = now;
         const t = (now - startTime) / 1000;
 
-        // Gentle ambient breathing drift when pointer is idle
-        const ambientX = hasPointer.value ? 0 : Math.sin(t * 0.65) * 0.38;
-        const ambientY = hasPointer.value ? 0 : Math.cos(t * 0.48) * 0.26;
+        // Barely perceptible cinematic breathing when idle
+        const ambientX = hasPointer.value ? 0 : Math.sin(t * 0.35) * 0.2;
+        const ambientY = hasPointer.value ? 0 : Math.cos(t * 0.28) * 0.14;
 
         const goalX = targetX.value + ambientX;
         const goalY = targetY.value + ambientY;
 
-        // Smooth responsive lerp
-        currentX.value += (goalX - currentX.value) * 0.1;
-        currentY.value += (goalY - currentY.value) * 0.1;
+        // Very slow, silky luxury easing
+        currentX.value += (goalX - currentX.value) * 0.045;
+        currentY.value += (goalY - currentY.value) * 0.045;
 
         rafId = window.requestAnimationFrame(tick);
     }
@@ -54,7 +47,6 @@ export function useParallax25D() {
     onMounted(() => {
         window.addEventListener('mousemove', onMouseMove, { passive: true });
         document.addEventListener('mouseleave', onMouseLeave, { passive: true });
-        window.addEventListener('deviceorientation', onDeviceOrientation, { passive: true });
         rafId = window.requestAnimationFrame(tick);
     });
 
@@ -62,25 +54,20 @@ export function useParallax25D() {
         if (rafId) window.cancelAnimationFrame(rafId);
         window.removeEventListener('mousemove', onMouseMove);
         document.removeEventListener('mouseleave', onMouseLeave);
-        window.removeEventListener('deviceorientation', onDeviceOrientation);
     });
 
     const spotlightPosition = computed(() => ({
-        x: 50 + currentX.value * 40,
-        y: 45 + currentY.value * 32,
+        x: 64 + currentX.value * 18,
+        y: 40 + currentY.value * 14,
     }));
 
-    function portraitTransform(baseScale = 1.12): string {
-        const tx = (-currentX.value * 36).toFixed(2);
-        const ty = (-currentY.value * 24).toFixed(2);
-        const ry = (currentX.value * 5.2).toFixed(2);
-        const rx = (-currentY.value * 3.6).toFixed(2);
-        return `perspective(1000px) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg) scale(${baseScale})`;
+    function portraitTransform(baseScale = 1.04): string {
+        const tx = (-currentX.value * 8).toFixed(2);
+        const ty = (-currentY.value * 5).toFixed(2);
+        return `translate3d(${tx}px, ${ty}px, 0) scale(${baseScale})`;
     }
 
     return {
-        currentX,
-        currentY,
         spotlightPosition,
         portraitTransform,
     };

@@ -9,7 +9,7 @@ import { useStudioCatalog } from './composables/useStudioCatalog';
 import { useParallax25D } from './composables/useParallax25D';
 
 const { loading, error, data, isConfigured, instagramUrl, whatsappLink } = useStudioCatalog();
-const { currentX, currentY, spotlightPosition, portraitTransform } = useParallax25D();
+const { spotlightPosition, portraitTransform } = useParallax25D();
 
 const activeIndex = ref<number>(0);
 const activeTheme = computed(() => POLISH_SECTIONS[activeIndex.value] ?? POLISH_SECTIONS[0]);
@@ -26,17 +26,17 @@ function selectSection(index: number): void {
             <img
                 src="/images/paola-portrait-hd.jpg"
                 alt="Paola Hernández — Uñaspao"
-                class="h-full w-full object-cover object-[center_26%] opacity-75 will-change-transform"
-                :style="{ transform: portraitTransform(1.11 + activeIndex * 0.015) }"
+                class="h-full w-full object-cover object-[center_26%] opacity-70 will-change-transform"
+                :style="{ transform: portraitTransform(1.04 + activeIndex * 0.012) }"
             />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#09080c]/90 via-[#09080c]/40 to-[#09080c]/75" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#09080c]/88 via-transparent to-[#09080c]/65" />
-            <!-- Editorial 2.5D ambient spotlight following pointer / gentle breathing -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#09080c]/92 via-[#09080c]/46 to-[#09080c]/78" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#09080c]/90 via-transparent to-[#09080c]/68" />
+            <!-- Soft editorial ambient light -->
             <div
-                class="absolute inset-0 transition-opacity duration-500"
+                class="absolute inset-0 transition-opacity duration-700"
                 :style="{
-                    background: `radial-gradient(circle at ${spotlightPosition.x}% ${spotlightPosition.y}%, ${activeTheme.glow} 0%, rgba(255,255,255,0.12) 18%, transparent 56%)`,
-                    opacity: 0.92,
+                    background: `radial-gradient(circle at ${spotlightPosition.x}% ${spotlightPosition.y}%, ${activeTheme.glow} 0%, rgba(255,255,255,0.05) 20%, transparent 58%)`,
+                    opacity: 0.72,
                 }"
             />
         </div>
@@ -80,10 +80,7 @@ function selectSection(index: number): void {
                 <!-- SLIDE 0: INICIO -->
                 <section class="flex h-full w-full shrink-0 items-center">
                     <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
-                        <div
-                            class="max-w-xl will-change-transform"
-                            :style="{ transform: `translate3d(${(currentX * 14).toFixed(2)}px, ${(currentY * 9).toFixed(2)}px, 0)` }"
-                        >
+                        <div class="max-w-xl">
                             <span
                                 class="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[10px] font-semibold tracking-[0.22em] uppercase"
                                 :style="{ color: activeTheme.accentSoft }"
