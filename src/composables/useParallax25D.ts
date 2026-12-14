@@ -41,15 +41,15 @@ export function useParallax25D() {
         const t = (now - startTime) / 1000;
 
         // Gentle ambient breathing drift when pointer is idle
-        const ambientX = hasPointer.value ? 0 : Math.sin(t * 0.45) * 0.22;
-        const ambientY = hasPointer.value ? 0 : Math.cos(t * 0.35) * 0.16;
+        const ambientX = hasPointer.value ? 0 : Math.sin(t * 0.55) * 0.35;
+        const ambientY = hasPointer.value ? 0 : Math.cos(t * 0.42) * 0.25;
 
         const goalX = targetX.value + ambientX;
         const goalY = targetY.value + ambientY;
 
         // Smooth exponential lerp
-        currentX.value += (goalX - currentX.value) * 0.06;
-        currentY.value += (goalY - currentY.value) * 0.06;
+        currentX.value += (goalX - currentX.value) * 0.08;
+        currentY.value += (goalY - currentY.value) * 0.08;
 
         rafId = window.requestAnimationFrame(tick);
     }
@@ -72,16 +72,16 @@ export function useParallax25D() {
     });
 
     const spotlightPosition = computed(() => ({
-        x: 72 + currentX.value * 14,
-        y: 38 + currentY.value * 12,
+        x: 50 + currentX.value * 36,
+        y: 44 + currentY.value * 28,
     }));
 
-    function portraitTransform(baseScale = 1.07): string {
-        const tx = (-currentX.value * 16).toFixed(2);
-        const ty = (-currentY.value * 11).toFixed(2);
-        const ry = (currentX.value * 2.4).toFixed(2);
-        const rx = (-currentY.value * 1.8).toFixed(2);
-        return `perspective(1200px) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg) scale(${baseScale})`;
+    function portraitTransform(baseScale = 1.11): string {
+        const tx = (-currentX.value * 32).toFixed(2);
+        const ty = (-currentY.value * 20).toFixed(2);
+        const ry = (currentX.value * 4.5).toFixed(2);
+        const rx = (-currentY.value * 3.2).toFixed(2);
+        return `perspective(1100px) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg) scale(${baseScale})`;
     }
 
     return {

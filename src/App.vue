@@ -26,17 +26,17 @@ function selectSection(index: number): void {
             <img
                 src="/images/paola-portrait-hd.jpg"
                 alt="Paola Hernández — Uñaspao"
-                class="h-full w-full object-cover object-[center_26%] opacity-70 will-change-transform"
-                :style="{ transform: portraitTransform(1.07 + activeIndex * 0.015) }"
+                class="h-full w-full object-cover object-[center_26%] opacity-75 will-change-transform"
+                :style="{ transform: portraitTransform(1.11 + activeIndex * 0.015) }"
             />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#09080c]/92 via-[#09080c]/45 to-[#09080c]/78" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#09080c]/90 via-transparent to-[#09080c]/68" />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#09080c]/90 via-[#09080c]/40 to-[#09080c]/75" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#09080c]/88 via-transparent to-[#09080c]/65" />
             <!-- Editorial 2.5D ambient spotlight following pointer / gentle breathing -->
             <div
-                class="absolute inset-0 transition-opacity duration-700"
+                class="absolute inset-0 transition-opacity duration-500"
                 :style="{
-                    background: `radial-gradient(circle at ${spotlightPosition.x}% ${spotlightPosition.y}%, ${activeTheme.glow} 0%, rgba(255,255,255,0.06) 22%, transparent 60%)`,
-                    opacity: 0.78,
+                    background: `radial-gradient(circle at ${spotlightPosition.x}% ${spotlightPosition.y}%, ${activeTheme.glow} 0%, rgba(255,255,255,0.12) 18%, transparent 56%)`,
+                    opacity: 0.92,
                 }"
             />
         </div>
@@ -82,7 +82,7 @@ function selectSection(index: number): void {
                     <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
                         <div
                             class="max-w-xl will-change-transform"
-                            :style="{ transform: `translate3d(${(currentX * 6).toFixed(2)}px, ${(currentY * 4).toFixed(2)}px, 0)` }"
+                            :style="{ transform: `translate3d(${(currentX * 14).toFixed(2)}px, ${(currentY * 9).toFixed(2)}px, 0)` }"
                         >
                             <span
                                 class="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[10px] font-semibold tracking-[0.22em] uppercase"
